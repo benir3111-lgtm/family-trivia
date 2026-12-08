@@ -881,6 +881,12 @@ async function playClip(part) {
   S.settings = { ...d.settings, ...S.settings };
   if (!Array.isArray(S.teams) || S.teams.length < 4) S.teams = d.teams;
   S.clip ||= []; S.imported ||= []; S.questions ||= [];
+  // קישור מנחה: מחבר את המכשיר הזה לאותו משחק, כדי שהשאלות מהמשפחה יגיעו אליו
+  const host = new URLSearchParams(location.hash.slice(1)).get('host');
+  if (host && /^[0-9a-f]{24,64}$/.test(host)) {
+    if (host !== S.settings.secret) { S.settings.secret = host; S.settings.code = ''; S.imported = []; }
+    history.replaceState(null, '', location.pathname + location.search);
+  }
   if (!S.settings.code && window.crypto?.subtle) {
     try { S.settings.code = (await sha(S.settings.secret)).slice(0, 24); } catch { /* נחשב שוב באתר המאובטח */ }
   }
