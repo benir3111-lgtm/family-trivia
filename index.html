@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>טריוויה משפחתית לחנוכה</title>
+<meta name="theme-color" content="#141B4D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=6">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo" id="logo"></div>
+      <div>
+        <span class="tag">חנוכה תשפ״ז · ערב טריוויה</span>
+        <h1>הטריוויה של <span id="famTitle">המשפחה</span></h1>
+      </div>
+    </div>
+    <button class="btn gold big" data-act="start" type="button"></button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<nav class="tabs" aria-label="ניווט">
+  <button type="button" data-tab="q"></button>
+  <button type="button" data-tab="clip"></button>
+  <button type="button" data-tab="teams"></button>
+  <button type="button" data-tab="invite"></button>
+  <button type="button" data-tab="settings"></button>
+</nav>
+
+<div id="show" hidden></div>
+<div id="sheet" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js?v=6"></script>
+<script src="common.js?v=6"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
